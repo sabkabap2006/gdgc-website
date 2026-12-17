@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@700&family=Tektur:wght@400..900&display=swap');
+@import 'tailwindcss';
+
+@font-face {
+  font-family: Manrope;
+  src: url('/meraia-manrope.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@theme {
+  --font-manrope: Manrope, system-ui, sans-serif;
+  --font-arcade: Tektur, Manrope, system-ui, sans-serif;
+  --font-hand: 'Shantell Sans', cursive;
+  --color-slate: #1b2327;
+  --color-paper: #f4efe6;
+  --color-copper: #e69274;
+  --color-campus: #262527;
+  --color-campus-footer: #191414;
+  --color-campus-card: #302f32;
+  --color-campus-muted: #d1cfd3;
+  --color-campus-line: #5f5c63;
+  --color-campus-blue: #4282f2;
+  --color-campus-red: #e84336;
+  --color-campus-yellow: #f9ba08;
+  --color-campus-green: #35a653;
+  --color-campus-link: #a9c8ff;
+  --color-campus-ink: #fff;
+  --color-campus-solid: #fff;
+  --color-campus-on-solid: #262527;
+  --color-campus-hover: #454447;
+  --color-campus-accent: #f9ba08;
+}
+
+[data-campus-theme] {
+  color-scheme: dark;
+  --campus-hero: radial-gradient(ellipse at 70% 24%, #253b60 0%, #262527 52%, #191414 100%);
+}
+
+[data-campus-theme='light'] {
+  color-scheme: light;
+  --color-campus: #fff;
+  --color-campus-footer: #eef2f8;
+  --color-campus-card: #f4f6fa;
+  --color-campus-muted: #474c55;
+  --color-campus-line: #a5aebc;
+  --color-campus-link: #174ea6;
+  --color-campus-ink: #202124;
+  --color-campus-solid: #174ea6;
+  --color-campus-on-solid: #fff;
+  --color-campus-hover: #e1e9f8;
+  --color-campus-accent: #7a5100;
+  --campus-hero: radial-gradient(ellipse at 70% 24%, #d8e8ff 0%, #f7faff 56%, #fff 100%);
+}
+
+@keyframes loader-wave {
+  to { transform: translateX(-160px); }
+}
+
+@keyframes chapter-line {
+  from { transform: translateY(115%); }
+}
+
+@keyframes chapter-hand {
+  from { clip-path: inset(-40% 100% -40% -8%); translate: 0 4px; }
+  to { clip-path: inset(-40% -8% -40% -8%); translate: 0 0; }
+}
+
+@keyframes ribbon-enter {
+  from { clip-path: inset(-20% 0 -20% 100%); }
+  to { clip-path: inset(-20% 0 -20% 0); }
+}
+
+@keyframes console-enter {
+  from { opacity: 0; transform: translateY(28px) scale(.965); }
+}
+
+@keyframes console-signal {
+  from { opacity: .25; transform: translateY(8px) scaleY(.82); }
+}
+
+@keyframes chapter-meta {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -1,0 +1,5 @@
+export const frame = 'mx-auto w-full max-w-[1400px] px-5 md:px-10'
+export const subtle = 'text-campus-muted'
+export const panel = 'rounded-[20px] border border-campus-line bg-campus-card shadow-[0_5px_0_var(--color-campus-footer)]'
+export const meta = 'font-mono text-sm tracking-wide'
+export const link = 'inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline'

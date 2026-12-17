@@ -1,0 +1,15 @@
+{
+  "name": "gdgc-website-workspace",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "backend/.venv/bin/uvicorn app.main:app --app-dir backend --reload --port 8000",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "typecheck": "npm --prefix frontend run typecheck",
+    "format": "npm --prefix frontend run format",
+    "test:backend": "backend/.venv/bin/pytest -v backend/tests",
+    "deploy:frontend": "npm --prefix frontend run deploy"
+  }
+}
