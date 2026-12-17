@@ -11,7 +11,7 @@ from ..services.store import AuthStore
 router = APIRouter(prefix="/api", tags=["System"])
 
 
-@router.get("/health", response_model=HealthResponse)
+@router.api_route("/health", methods=["GET", "HEAD"], response_model=HealthResponse)
 def health(active_store: AuthStore = Depends(get_store)) -> HealthResponse:
     """Return service status and active Firebase configuration state."""
     return HealthResponse(

@@ -62,6 +62,7 @@ def test_member_registration_login_and_admin_isolation(tmp_path: Path) -> None:
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["backend_mode"] == "local-dev-fallback"
+    assert client.head("/api/health").status_code == 200
 
     # 1. Register a member
     reg = client.post("/api/auth/register", json=sample_member_payload())
