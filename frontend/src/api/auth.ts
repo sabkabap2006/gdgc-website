@@ -135,6 +135,10 @@ async function request<T>(path: string, options: RequestInit = {}, token?: strin
     throw new ApiError(response.status, formatErrorDetail(detail, `Request failed (${response.status})`))
   }
 
+  if (data === null) {
+    throw new ApiError(response.status, 'Received an unexpected non-JSON response from the server.')
+  }
+
   return data as T
 }
 
