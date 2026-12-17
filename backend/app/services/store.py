@@ -118,6 +118,12 @@ class FirebaseBackend:
             return None
         raise RuntimeError("No Firebase credentials configured.")
 
+    def _verify_id_token(self, id_token: str) -> dict:
+        try:
+            return self._fb_auth.verify_id_token(id_token, app=self._app, clock_skew_seconds=10)
+        except Exception as exc:
+            raise BackendError(401, "Invalid or expired authentication token.") from exc
+
     def _sign_in_with_password(self, email: str, password: str) -> tuple[str, int]:
         emulator_host = self._settings.firebase_auth_emulator_host
         api_key = self._settings.firebase_web_api_key
@@ -154,6 +160,10 @@ class FirebaseBackend:
                 raise BackendError(401, "Invalid email or password.")
             if message == "USER_DISABLED":
                 raise BackendError(403, "This account has been disabled.")
+            if message == "OPERATION_NOT_ALLOWED":
+                raise BackendError(503, "Email/Password sign-in is disabled in Firebase Authentication.")
+            if "API_KEY_INVALID" in message or "API key not valid" in message:
+                raise BackendError(503, "Server Firebase Web API key is invalid or misconfigured.")
             raise BackendError(401, message or "Authentication failed.")
 
         data = response.json()
@@ -219,7 +229,7 @@ class FirebaseBackend:
 
     def login_member(self, email: str, password: str) -> AuthResponse:
         id_token, expires_in = self._sign_in_with_password(email, password)
-        decoded = self._fb_auth.verify_id_token(id_token, app=self._app)
+        decoded = self._verify_id_token(id_token)
         uid = decoded["uid"]
         doc = self._db.collection("members").document(uid).get()
         if not doc.exists:
@@ -237,7 +247,7 @@ class FirebaseBackend:
 
     def login_admin(self, email: str, password: str) -> AuthResponse:
         id_token, expires_in = self._sign_in_with_password(email, password)
-        decoded = self._fb_auth.verify_id_token(id_token, app=self._app)
+        decoded = self._verify_id_token(id_token)
         uid = decoded["uid"]
         resolved_email = (decoded.get("email") or email).lower()
 
@@ -263,10 +273,7 @@ class FirebaseBackend:
         )
 
     def verify_token(self, token: str) -> AuthenticatedActor:
-        try:
-            decoded = self._fb_auth.verify_id_token(token, app=self._app)
-        except Exception as exc:
-            raise BackendError(401, "Invalid or expired authentication token.") from exc
+        decoded = self._verify_id_token(token)
         uid = decoded["uid"]
         email = (decoded.get("email") or "").lower()
         role: RoleType = "admin" if self._is_admin_record(uid, email, decoded) else "member"

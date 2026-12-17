@@ -240,7 +240,7 @@ class _FakeFirebaseAuth:
         if rec:
             self.users_by_email.pop(rec["email"], None)
 
-    def verify_id_token(self, token: str, app=None) -> dict:
+    def verify_id_token(self, token: str, app=None, clock_skew_seconds: int = 0) -> dict:
         if not token.startswith("idtok:"):
             raise ValueError("Bad token")
         uid = token.split(":", 1)[1]
